@@ -111,23 +111,23 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         },
         "Spanien": { 
-            landImage: "assets/länder/Spanien.png", 
+            landImage: "assets/laender/Spanien.png", 
             categories: { "Ligen": [{ name: "La Liga" }] } 
         },
         "Frankreich": { 
-            landImage: "assets/länder/Frankreich.png", 
+            landImage: "assets/laender/Frankreich.png", 
             categories: { "Ligen": [{ name: "Ligue 1" }] } 
         },
         "Italien": { 
-            landImage: "assets/länder/Italien.png", 
+            landImage: "assets/laender/Italien.png", 
             categories: { "Ligen": [{ name: "Serie A" }] } 
         },
         "International": {
-            landImage: "assets/länder/Europa.png",
+            landImage: "assets/laender/Europa.png",
             categories: { "UEFA": [{ name: "Champions League" }, { name: "Europa League" }] }
         },
         "Global": {
-            landImage: "assets/länder/World.png",
+            landImage: "assets/laender/World.png",
             categories: { "FIFA": [{ name: "Weltmeisterschaft" }] }
         }
     };
