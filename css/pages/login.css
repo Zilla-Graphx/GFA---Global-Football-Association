@@ -191,11 +191,12 @@ form {
     color: var(--gfa-orange);
 }
 
-span {
+.form-container span {
     display: block;
     color: #ccc;
     margin-bottom: 20px;
 }
+
 
 input:not([type="checkbox"]) {
     width: 100%;

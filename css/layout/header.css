@@ -5,10 +5,10 @@
 .main-header {
     width: 100%;
     background-color: #000;
-    position: fixed; /* Fixiert den Header oben am Bildschirm */
+    position: fixed;
     top: 0;
     left: 0;
-    z-index: 10005; /* Stellt sicher, dass der Header über allem liegt */
+    z-index: 10005;
     border-bottom: 2px solid #1a1a1a;
 }
 
@@ -40,7 +40,7 @@
     margin: 0;
     padding: 0;
     display: flex;
-    gap: 30px;
+    gap: 36px; /* ⬅ etwas luftiger */
     align-items: center;
 }
 
@@ -49,11 +49,20 @@
     text-decoration: none !important;
     font-weight: 800;
     text-transform: uppercase;
-    font-size: 1rem;
+
+    font-size: 1.2rem;          /* ⬅ deutlich besser sichtbar */
+    letter-spacing: 0.12rem;   /* ⬅ hochwertiger Look */
+
     display: flex;
     align-items: center;
     gap: 10px;
+
     transition: color 0.3s ease;
+}
+
+
+.nav-item i {
+    font-size: 1,3rem;              /* ⬅ Icons minimal größer */
 }
 
 .nav-item:hover {
@@ -64,26 +73,43 @@
     color: var(--gfa-orange) !important;
 }
 
-/* Desktop User Controls (Konto & Logout) */
+                                    /* Text + Pfeil sauber zusammenhalten */
+.ligen-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+    font-size: inherit;
+    font-weight: inherit;
+    letter-spacing: inherit;
+}
+
+/* Chevron fein justieren */
+#arrow-icon {
+    font-size: 0.75em;
+    margin-top: 1px;
+}
+
+/* --- Desktop User Controls (Konto & Logout) --- */
 .user-controls {
     display: flex;
-    gap: 15px;
+    gap: 24px; /* ⬅ MEHR Abstand zwischen Buttons */
     align-items: center;
 }
 
-/* Login/Konto Button */
+/* Konto Button */
 .login-btn {
     background: transparent;
     color: #ffffff;
     border: 2px solid var(--gfa-orange);
-    padding: 12px 30px;
+    padding: 12px 32px;
     font-weight: 900;
     text-transform: uppercase;
     cursor: pointer;
     display: flex;
     align-items: center;
     gap: 10px;
-    transition: 0.3s;
+    transition: background 0.3s, color 0.3s;
 }
 
 .login-btn:hover {
@@ -91,57 +117,50 @@
     color: #ffffff;
 }
 
-/* NEU: Logout Button Style */
+/* Logout Button */
 .logout-btn {
     background: #111;
     color: #ffffff;
     border: 2px solid #c94a4a;
-    padding: 12px 20px;
+    padding: 12px 24px;
     font-weight: 800;
     text-transform: uppercase;
     cursor: pointer;
-    transition: 0.3s;
     display: flex;
     align-items: center;
     gap: 8px;
     font-size: 0.9rem;
+    transition: background 0.3s, border-color 0.3s;
 }
 
+/* ⬅ Hover jetzt ROT wie der Border */
 .logout-btn:hover {
-    background: #222;
-    color: white;
-    border-color: #555;
+    background: #c94a4a;
+    border-color: #c94a4a;
+    color: #ffffff;
 }
 
-/* Burger-Button: Standardmäßig versteckt */
+/* Burger-Button */
 #mobile-menu-btn {
     display: none !important;
 }
 
-/* --- Tablet & Mobile Layout Switch (App-Bar Look) --- */
+/* --- Tablet & Mobile --- */
 @media screen and (max-width: 1024px) {
     .main-header {
-        height: 70px; /* Kompakte Höhe für mobile Endgeräte */
+        height: 70px;
     }
 
     .navbar-top {
-        grid-template-columns: 1fr auto; /* Logo links, Burger rechts */
+        grid-template-columns: 1fr auto;
         height: 70px;
         padding: 0 20px;
     }
 
-    .nav-center, 
+    .nav-center,
     .login-btn,
-    .user-controls { /* Versteckt Desktop Buttons auf Mobile */
-        display: none !important; 
-    }
-
-    .nav-left {
-        justify-self: start;
-    }
-
-    .nav-right {
-        justify-self: end;
+    .user-controls {
+        display: none !important;
     }
 
     #mobile-menu-btn {
@@ -156,6 +175,6 @@
     }
 
     .nav-logo {
-        height: 40px; /* Logo-Skalierung für Mobile */
+        height: 40px;
     }
 }

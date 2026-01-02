@@ -1,0 +1,91 @@
+<style>
+        :root {
+            --gfa-orange: #d15a08;
+            --gfa-bg-dark: #080808;
+            --gfa-card-bg: #111111;
+            --text-white: #ffffff;
+            --text-gray: #bbb;
+        }
+
+        body {
+            background-color: var(--gfa-bg-dark);
+            color: var(--text-white);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch; 
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .orange-text {
+            color: var(--gfa-orange);
+        }
+
+        .responsive-h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-top: 20px;
+            line-height: 1.1;
+        }
+
+        @media screen and (max-width: 1024px) {
+            .responsive-h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .mobile-bottom-bar {
+            display: none;
+        }
+
+        @media screen and (max-width: 1024px) {
+            .mobile-bottom-bar {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 70px;
+                background-color: #0c0c0c;
+                border-top: 1px solid #1a1a1a;
+                z-index: 10006;
+                justify-content: space-around;
+                align-items: center;
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+
+            .b-tab {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                color: #888;
+                text-decoration: none;
+                font-size: 0.65rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                gap: 5px;
+                flex: 1;
+            }
+
+            .b-tab i {
+                font-size: 1.3rem;
+            }
+
+            .b-tab.active {
+                color: var(--gfa-orange);
+            }
+        }
+
+        /* Hover-Effekt Logout */
+        .logout-btn:hover {
+            background: #ff3333 !important;
+            color: white !important;
+        }
+    </style>

@@ -1,20 +1,12 @@
-/* css/main.css */
-:root {
-    --primary-orange: #d15a08;
-    --bg-dark: #0a0a0a;
-    --card-bg: #1a1a1a;
-    --text-white: #ffffff;
-    --text-gray: #a0a0a0;
-}
+@import "./base/variables.css";
+@import "./base/base.css";
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+@import "./layout/layout.css";
+@import "./layout/header.css";
+@import "./layout/menu.css";
 
-body {
-    font-family: 'Segoe UI', Roboto, sans-serif;
-    background-color: var(--bg-dark);
-    color: var(--text-white);
-}
+@import "./pages/login.css";
+@import "./pages/konto.css";
+@import "./pages/news.css";
+
+@import "./responsive/mobile.css";

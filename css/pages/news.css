@@ -9,17 +9,18 @@
 }
 
 .section-title {
-    font-size: 2.5rem;
-    text-transform: uppercase;
+    font-size: 2rem;          /* war inline */
     font-weight: 900;
-    margin-bottom: 10px;
+    text-transform: uppercase;
 }
 
 .title-line {
     width: 60px;
-    height: 5px;
+    height: 4px;
     background-color: var(--gfa-orange);
+    margin-top: 10px;
 }
+
 
 /* Grid Layout */
 .news-grid {
@@ -109,4 +110,29 @@
 
 .read-more:hover i {
     transform: translateX(5px);
+}
+
+/* NEWS CARD DETAILS */
+.news-image-hero {
+    height: 400px;
+    background-image: url("../../assets/images/backgrounds/stadium-bg.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.news-content {
+    padding: 30px;
+    background: var(--gfa-card-bg);
+}
+
+.news-tag {
+    color: var(--gfa-orange);
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+.news-title {
+    font-size: 1.8rem;
+    margin: 15px 0;
 }
