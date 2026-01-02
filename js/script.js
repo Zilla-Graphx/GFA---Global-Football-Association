@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 2. DATENSTRUKTUR (GFA) - VOLLSTÄNDIG
     const gfaData = {
         "Deutschland": {
-            landImage: "assets/länder/Deutschland.png",
+            landImage: "assets/laender/Deutschland.png",
             categories: {
                 "Ligen": [
                     { name: "1. Bundesliga", logo: "assets/logos/Bundesliga-logo.svg.png" },
@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         },
         "England": {
-            landImage: "assets/länder/England.png",
+            landImage: "assets/laender/England.png",
             categories: {
                 "Ligen": [{ name: "Premier League", logo: "assets/logos/premierleague.png" }],
                 "Pokalwettbewerbe": [{ name: "FA Cup" }]
