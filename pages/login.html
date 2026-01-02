@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GFA – Login</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/login.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+    <!-- Background -->
+    <div class="login-bg"></div>
+
+    <!-- Page Wrapper -->
+    <div class="page-wrapper">
+
+        <!-- Header -->
+        <header id="header-area">
+            <img src="/assets/GFA-Logo-transparent.png" alt="GFA Logo" class="top-logo" />
+            <h1 class="main-welcome">Willkommen bei der GFA</h1>
+            <p class="main-subtitle">
+                GLOBAL FOOTBALL ASSOCIATION
+                <span class="sub-since">– SINCE 2021 –</span>
+            </p>
+        </header>
+
+        <!-- Auth Container -->
+        <main class="container" id="auth-container">
+
+            <!-- LOGIN -->
+            <section class="form-container sign-in-container">
+                <form id="login-form" novalidate>
+                    <h1 class="orange-heading">Login</h1>
+                    <span>Melden Sie sich an</span>
+
+                    <input type="text" name="username" placeholder="* Benutzername" required />
+                    <input type="password" name="password" placeholder=" * Passwort" required />
+
+                    <p class="form-hint">Mit * Markierte Felder sind Pflichtfelder</p>
+
+
+                    <div class="remember-me">
+                        <input type="checkbox" id="remember-me" />
+                        <label for="remember-me">Angemeldet bleiben</label>
+                    </div>
+
+                    <a href="#" class="forgot-link">Passwort vergessen?</a>
+
+                    <button type="submit" class="primary-btn">Anmelden</button>
+
+                    <!-- Mobile switch -->
+                    <button type="button" class="mobile-switch-btn" data-switch="register">
+                        Neu hier? Konto erstellen
+                    </button>
+                </form>
+            </section>
+
+            <!-- REGISTER -->
+            <section class="form-container sign-up-container">
+                <form id="register-form" novalidate>
+                    <h1 class="orange-heading">Konto erstellen</h1>
+                    <span>Beantragen Sie Ihren Zugang</span>
+
+                    <input type="text" name="username" placeholder="* Benutzername" required />
+                    <input type="email" name="email" placeholder="* E-Mail Adresse" required />
+                    <input type="password" name="password" placeholder="* Passwort" required />
+                    <input type="password" name="password_repeat" placeholder="* Passwort wiederholen" required />
+
+                    <p class="form-hint">Mit * Markierte Felder sind Pflichtfelder</p>
+
+                    <button type="submit" class="primary-btn">Registrieren</button>
+
+                    <!-- Success Message -->
+                    <div class="success-message" hidden>
+                        <h3>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Antrag versendet
+                        </h3>
+                        <p>
+                            Wir haben Ihnen eine Bestätigungs-E-Mail gesendet.
+                            Ihr Zugang wird derzeit geprüft.
+                        </p>
+                        <p class="spam-hint">
+                            Bitte prüfen Sie auch Ihren <strong>Spam-Ordner</strong>.
+                        </p>
+
+                        <button type="button" class="primary-btn back-to-login-btn">
+                            Zum Login
+                        </button>
+                    </div>
+
+                    <!-- Mobile switch -->
+                    <button type="button" class="mobile-switch-btn" data-switch="login">
+                        Bereits registriert? Login
+                    </button>
+                </form>
+            </section>
+
+            <!-- DESKTOP OVERLAY -->
+            <aside class="overlay-container">
+                <div class="overlay">
+
+                    <div class="overlay-panel overlay-left">
+                        <h1>Bereits registriert?</h1>
+                        <p>Melden Sie sich mit Ihrem Benutzerkonto an.</p>
+                        <button class="ghost-btn" data-switch="login">
+                            Zum Login
+                        </button>
+                    </div>
+
+                    <div class="overlay-panel overlay-right">
+                        <h1>Neu hier?</h1>
+                        <p>Beantragen Sie jetzt Ihren Zugang zum GFA Netzwerk.</p>
+                        <button class="ghost-btn" data-switch="register">
+                            Konto erstellen
+                        </button>
+                    </div>
+
+                </div>
+            </aside>
+
+        </main>
+    </div>
+
+    <!-- LOADING SCREEN -->
+    <div class="loading-screen" id="loading-screen" aria-hidden="true">
+        <div class="loading-box">
+            <p class="loading-title">Anmeldung wird geprüft</p>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <p class="loading-subtitle">Sichere Verbindung wird aufgebaut</p>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="/js/login.js"></script>
+</body>
+</html>

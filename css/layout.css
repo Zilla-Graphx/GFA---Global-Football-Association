@@ -1,0 +1,17 @@
+.main-header {
+    width: 100%;
+    background-color: #000;
+}
+
+.page-content {
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('../assets/hero-bg.jpg');
+    background-size: cover;
+    padding: 100px 0;
+}

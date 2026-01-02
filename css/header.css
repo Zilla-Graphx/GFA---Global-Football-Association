@@ -1,0 +1,161 @@
+/* ==========================================================================
+   GFA PROJECT - MAIN HEADER (Fixed App-Bar Style)
+   ========================================================================== */
+
+.main-header {
+    width: 100%;
+    background-color: #000;
+    position: fixed; /* Fixiert den Header oben am Bildschirm */
+    top: 0;
+    left: 0;
+    z-index: 10005; /* Stellt sicher, dass der Header über allem liegt */
+    border-bottom: 2px solid #1a1a1a;
+}
+
+.navbar-top {
+    display: grid;
+    grid-template-columns: 250px 1fr 250px;
+    align-items: center;
+    padding: 0 40px;
+    height: 120px;
+    background-color: #000;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.nav-left { justify-self: start; }
+.nav-center { justify-self: center; }
+.nav-right { justify-self: end; }
+
+.nav-logo {
+    height: 90px;
+    width: auto;
+    display: block;
+    transition: height 0.3s ease;
+}
+
+/* --- Desktop Navigation --- */
+.main-nav-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-item {
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: color 0.3s ease;
+}
+
+.nav-item:hover {
+    color: var(--gfa-orange) !important;
+}
+
+.ligen-link {
+    color: var(--gfa-orange) !important;
+}
+
+/* Desktop User Controls (Konto & Logout) */
+.user-controls {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Login/Konto Button */
+.login-btn {
+    background: transparent;
+    color: #ffffff;
+    border: 2px solid var(--gfa-orange);
+    padding: 12px 30px;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: var(--gfa-orange);
+    color: #ffffff;
+}
+
+/* NEU: Logout Button Style */
+.logout-btn {
+    background: #111;
+    color: #ffffff;
+    border: 2px solid #c94a4a;
+    padding: 12px 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.logout-btn:hover {
+    background: #222;
+    color: white;
+    border-color: #555;
+}
+
+/* Burger-Button: Standardmäßig versteckt */
+#mobile-menu-btn {
+    display: none !important;
+}
+
+/* --- Tablet & Mobile Layout Switch (App-Bar Look) --- */
+@media screen and (max-width: 1024px) {
+    .main-header {
+        height: 70px; /* Kompakte Höhe für mobile Endgeräte */
+    }
+
+    .navbar-top {
+        grid-template-columns: 1fr auto; /* Logo links, Burger rechts */
+        height: 70px;
+        padding: 0 20px;
+    }
+
+    .nav-center, 
+    .login-btn,
+    .user-controls { /* Versteckt Desktop Buttons auf Mobile */
+        display: none !important; 
+    }
+
+    .nav-left {
+        justify-self: start;
+    }
+
+    .nav-right {
+        justify-self: end;
+    }
+
+    #mobile-menu-btn {
+        display: block !important;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.8rem;
+        cursor: pointer;
+        z-index: 11000;
+        padding: 5px;
+    }
+
+    .nav-logo {
+        height: 40px; /* Logo-Skalierung für Mobile */
+    }
+}

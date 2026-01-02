@@ -1,0 +1,151 @@
+/* ==========================================================================
+   GFA PROJECT - MOBILE OPTIMIZATION (Final Responsive App-Style)
+   ========================================================================== */
+
+/* Desktop-Schutz: Versteckt das Handy-Menü standardmäßig */
+#mobile-nav-overlay, #mobile-menu-btn {
+    display: none;
+    visibility: hidden;
+}
+
+@media screen and (max-width: 1024px) {
+    /* 1. Header & Burger Button Fix */
+    .nav-center, .login-btn { 
+        display: none !important; 
+    }
+
+    #mobile-menu-btn {
+        display: block !important;
+        visibility: visible;
+        position: relative;
+        z-index: 11000; /* Sicher über dem Overlay */
+        background: none;
+        border: none;
+        color: white;
+        font-size: 1.8rem;
+        cursor: pointer;
+        padding: 10px;
+    }
+
+    /* Animation für das Icon (Bars zu X) */
+    #mobile-menu-btn i {
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.3s;
+    }
+
+    #mobile-menu-btn.is-active i {
+        transform: rotate(90deg);
+        color: var(--gfa-orange);
+    }
+
+    /* 2. Mobile Overlay Navigation */
+    #mobile-nav-overlay.mobile-nav {
+        display: block;
+        visibility: visible;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: #000000;
+        z-index: 10000;
+        padding-top: 80px; /* Startet unter der 70px App-Bar */
+        transform: translateX(-100%);
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #mobile-nav-overlay.open {
+        transform: translateX(0);
+    }
+
+    /* 3. Haupt-Links im Handy-Menü */
+    .mobile-main-links {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .m-link {
+        display: block;
+        padding: 20px 25px;
+        color: #ffffff !important;
+        text-decoration: none !important;
+        font-weight: 800;
+        font-size: 1.2rem;
+        text-transform: uppercase;
+        border-bottom: 1px solid #161616;
+        letter-spacing: 1px;
+    }
+
+    .m-link:active {
+        background: #111;
+        color: var(--gfa-orange) !important;
+    }
+
+    .m-login {
+        color: var(--gfa-orange) !important;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    /* 4. Sektions-Trenner */
+    .m-divider {
+        padding: 30px 25px 15px 25px;
+        color: #555;
+        font-size: 0.75rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        background: #050505;
+    }
+
+    /* 5. Akkordeon-System (Länderliste) */
+    .m-acc-btn {
+        width: 100%;
+        background: #080808;
+        border: none;
+        border-bottom: 1px solid #161616;
+        color: #ffffff;
+        padding: 22px 25px;
+        text-align: left;
+        font-size: 1.05rem;
+        font-weight: 700;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .m-acc-btn i {
+        color: var(--gfa-orange);
+        transition: transform 0.3s ease;
+    }
+
+    .m-acc-btn.active i {
+        transform: rotate(180deg);
+    }
+
+    .m-acc-content {
+        background-color: #0c0c0c;
+        border-left: 4px solid var(--gfa-orange);
+        display: none;
+    }
+
+    .m-sub-item {
+        display: block;
+        padding: 16px 40px;
+        color: #bbb !important;
+        text-decoration: none !important;
+        font-size: 0.95rem;
+        font-weight: 600;
+        border-bottom: 1px solid #1a1a1a;
+    }
+
+    /* 6. Inhalts-Responsivität & Fixed-Header Offset */
+    main {
+        margin-top: 70px; /* Erzeugt Platz für die fixierte Bar */
+    }
+    .hero { padding: 100px 0 !important; }
+    .news-grid { grid-template-columns: 1fr !important; }
+    .news-card.large .news-image { height: 250px !important; }
+}

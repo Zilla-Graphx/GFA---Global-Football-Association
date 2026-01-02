@@ -1,0 +1,112 @@
+/* news.css */
+.news-section {
+    padding: 80px 0;
+    background-color: #0c0c0c;
+}
+
+.section-header {
+    margin-bottom: 40px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.title-line {
+    width: 60px;
+    height: 5px;
+    background-color: var(--gfa-orange);
+}
+
+/* Grid Layout */
+.news-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 25px;
+    height: 600px;
+}
+
+.news-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #111;
+    border: 1px solid #222;
+    transition: transform 0.3s ease;
+}
+
+.news-card.large {
+    grid-row: span 2;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gfa-orange);
+}
+
+/* Bilder & Content */
+.news-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+.news-card:hover .news-image {
+    transform: scale(1.05);
+}
+
+.news-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(to top, rgba(0,0,0,0.95) 20%, transparent 100%);
+    z-index: 2;
+}
+
+.news-tag {
+    background-color: var(--gfa-orange);
+    color: #fff;
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 2px;
+    margin-bottom: 15px;
+    display: inline-block;
+}
+
+.news-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+.news-card.small h3 {
+    font-size: 1.1rem;
+}
+
+.read-more {
+    color: var(--gfa-orange);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.read-more i {
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+
+.read-more:hover i {
+    transform: translateX(5px);
+}

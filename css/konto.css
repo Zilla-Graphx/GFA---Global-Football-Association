@@ -1,0 +1,138 @@
+/* ==========================================================================
+   GFA PROJECT - KONTO MASTER CSS (President & Excel Logic)
+   ========================================================================== */
+
+:root {
+    --gfa-orange: #d15a08;
+    --bl-red-glass: rgba(211, 1, 12, 0.35);
+    --bl-border: rgba(211, 1, 12, 0.6);
+    --glass-content-bg: rgba(10, 10, 10, 0.9);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: #000;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.page-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: url('../assets/stadium-bg.jpg') center/cover no-repeat;
+    z-index: -1;
+    filter: grayscale(100%) blur(15px) brightness(0.1);
+}
+
+.dashboard-wrapper { display: flex; width: 100%; min-height: 100vh; }
+
+/* --- SIDEBAR (Desktop) --- */
+.sidebar-glass {
+    width: 260px; background: rgba(5, 5, 5, 0.95); backdrop-filter: blur(30px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1); height: 100vh; position: sticky; top: 0;
+    padding: 30px; flex-shrink: 0;
+}
+.sidebar-logo { height: 70px; display: block; margin: 0 auto 20px; }
+.sidebar-header h3 { text-align: center; color: var(--gfa-orange); font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 40px; }
+.sidebar-nav a { display: flex; align-items: center; color: #777; text-decoration: none; padding: 12px; border-radius: 10px; margin-bottom: 8px; transition: 0.3s; }
+.sidebar-nav i { width: 25px; margin-right: 10px; }
+.sidebar-nav a:hover, .sidebar-nav a.active { background: rgba(209, 90, 8, 0.1); color: var(--gfa-orange); }
+hr { border: 0; border-top: 1px solid rgba(255,255,255,0.05); margin: 15px 0; }
+
+/* --- MAIN CONTENT AREA --- */
+.content-area { flex-grow: 1; padding: 40px; width: 100%; }
+
+/* --- PROFIL MASTER CARD (President Layout) --- */
+.profile-master-card {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 35px; margin-bottom: 40px; border-radius: 20px;
+    background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+}
+.profile-left { display: flex; align-items: center; gap: 35px; flex: 1; }
+.user-photo { width: 140px; height: 140px; border-radius: 50%; border: 4px solid var(--gfa-orange); object-fit: cover; }
+.user-avatar-container { position: relative; }
+.online-dot { position: absolute; bottom: 10px; right: 10px; width: 22px; height: 22px; background: #2ecc71; border-radius: 50%; border: 3px solid #111; }
+.user-main-titles h1 { font-size: 3.2rem; margin: 0; letter-spacing: 1px; color: #fff; }
+.role-text { color: var(--gfa-orange); font-weight: 700; text-transform: uppercase; font-size: 1rem; margin-top: 5px; }
+
+.badge-row { display: flex; gap: 12px; margin-top: 20px; }
+.mini-trophy-badge { background: rgba(255,255,255,0.07); padding: 7px 15px; border-radius: 50px; font-size: 0.85rem; border: 1px solid rgba(255,255,255,0.15); color: #ddd; }
+.mini-trophy-badge i { color: #ffd700; margin-right: 6px; }
+
+.profile-center { flex: 1; text-align: center; border-left: 1px solid rgba(255,255,255,0.1); border-right: 1px solid rgba(255,255,255,0.1); }
+.label { display: block; font-size: 0.75rem; text-transform: uppercase; color: #666; letter-spacing: 2px; }
+.club-display { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 15px; }
+.club-display img { height: 75px; }
+.club-names strong { display: block; font-size: 1.6rem; color: #fff; }
+.club-names span { font-size: 0.9rem; color: #888; }
+
+.profile-right { flex: 0.8; display: flex; justify-content: space-around; text-align: center; }
+.big-stat-item { text-align: center; }
+.big-stat-item .val { display: block; font-size: 2.5rem; font-weight: 900; margin-top: 8px; font-family: 'Consolas', monospace; }
+.orange { color: var(--gfa-orange); }
+
+/* --- GLASS TABLES (Excel Details) --- */
+.country-separator { display: flex; align-items: center; gap: 20px; font-size: 1.6rem; font-weight: 800; text-transform: uppercase; margin: 50px 0 25px 0; color: #fff; border-bottom: 1px solid #222; padding-bottom: 12px; }
+.country-separator img { height: 32px; }
+
+.glass-table-wrap { backdrop-filter: blur(30px); border-radius: 15px; overflow: hidden; margin-bottom: 35px; background: var(--glass-content-bg); width: 100%; border: 1px solid #222; box-shadow: 0 15px 40px rgba(0,0,0,0.5); }
+.table-header { display: flex; align-items: center; padding: 20px 30px; border-bottom: 1px solid rgba(255,255,255,0.1); flex-wrap: wrap; gap: 15px; }
+.league-logo-responsive { height: 50px; width: auto; max-width: 100%; }
+.header-records { margin-left: auto; text-align: right; font-size: 0.8rem; }
+.record-item { color: #888; display: flex; gap: 5px; justify-content: flex-end; }
+.record-item .val { color: #fff; font-weight: 800; }
+
+.bl-style { border-color: var(--bl-border); }
+.bl-style .table-header { background: var(--bl-red-glass); }
+
+.table-responsive { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.data-table { width: 100%; border-collapse: collapse; min-width: 900px; font-size: 0.9rem; }
+.data-table th { background: rgba(0,0,0,0.5); padding: 12px; color: #666; font-size: 0.75rem; text-transform: uppercase; text-align: center; border-bottom: 1px solid #222; }
+.data-table td { padding: 12px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.03); color: #ccc; }
+
+/* Excel Summary Row */
+.total-row { background: rgba(255,255,255,0.08) !important; font-weight: 900; color: #fff !important; }
+.total-row td { border-bottom: 2px solid var(--gfa-orange); font-size: 1.1rem; }
+
+/* Expand Trigger */
+.expand-trigger { background: #151515; padding: 15px; text-align: center; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; border-bottom: 1px solid #222; transition: 0.3s; }
+.expand-trigger:hover { background: #222; color: var(--gfa-orange); }
+.expand-trigger span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.collapsible-content { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-in-out; }
+
+.championship-row { color: #ffd700 !important; font-weight: 700; background: rgba(255, 215, 0, 0.05); }
+
+/* --- MOBILE NAVIGATION --- */
+.mobile-nav {
+    display: none; position: fixed; bottom: 0; left: 0; width: 100%;
+    background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.1); justify-content: space-around;
+    padding: 10px 0; z-index: 1000;
+}
+.nav-item { display: flex; flex-direction: column; align-items: center; color: #666; text-decoration: none; font-size: 0.7rem; }
+.nav-item i { font-size: 1.3rem; margin-bottom: 4px; }
+.nav-item.active { color: var(--gfa-orange); }
+
+/* --- RESPONSIVE BREAKPOINTS --- */
+@media screen and (max-width: 950px) {
+    .sidebar-glass { display: none; }
+    .mobile-nav { display: flex; }
+    .content-area { padding: 20px; padding-bottom: 100px; }
+    
+    .profile-master-card { flex-direction: column; text-align: center; gap: 20px; padding: 25px; }
+    .profile-left { flex-direction: column; gap: 15px; }
+    .user-main-titles h1 { font-size: 2.2rem; }
+    .user-photo { width: 110px; height: 110px; }
+    
+    .profile-center { border: none; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); padding: 15px 0; width: 100%; }
+    .profile-right { width: 100%; padding-top: 15px; }
+
+    .league-logo-responsive { height: 35px; }
+    .table-header { padding: 15px; justify-content: center; text-align: center; }
+    .header-left { flex-direction: column; gap: 5px; }
+    .header-records { margin: 0; text-align: center; width: 100%; }
+    .record-item { justify-content: center; }
+}

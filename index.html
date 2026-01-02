@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GFA - Global Football Association</title>
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/news.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <script>
+        // Prüfen, ob der User eingeloggt ist (gfa_logged_in wurde in login.js gesetzt)
+        if (localStorage.getItem("gfa_logged_in") !== "true") {
+            // Wenn nicht eingeloggt, sofort zum Login umleiten
+            window.location.replace("pages/login.html");
+        }
+    </script>
+
+    <style>
+        :root {
+            --gfa-orange: #d15a08;
+            --gfa-bg-dark: #080808;
+            --gfa-card-bg: #111111;
+            --text-white: #ffffff;
+            --text-gray: #bbb;
+        }
+
+        body {
+            background-color: var(--gfa-bg-dark);
+            color: var(--text-white);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch; 
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .orange-text {
+            color: var(--gfa-orange);
+        }
+
+        .responsive-h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-top: 20px;
+            line-height: 1.1;
+        }
+
+        @media screen and (max-width: 1024px) {
+            .responsive-h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .mobile-bottom-bar {
+            display: none;
+        }
+
+        @media screen and (max-width: 1024px) {
+            .mobile-bottom-bar {
+                display: flex;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 70px;
+                background-color: #0c0c0c;
+                border-top: 1px solid #1a1a1a;
+                z-index: 10006;
+                justify-content: space-around;
+                align-items: center;
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+
+            .b-tab {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                color: #888;
+                text-decoration: none;
+                font-size: 0.65rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                gap: 5px;
+                flex: 1;
+            }
+
+            .b-tab i {
+                font-size: 1.3rem;
+            }
+
+            .b-tab.active {
+                color: var(--gfa-orange);
+            }
+        }
+
+        /* Hover-Effekt Logout */
+        .logout-btn:hover {
+            background: #ff3333 !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="navbar-top">
+            <div class="nav-left">
+                <a href="index.html">
+                    <img src="assets/GFA-Logo-transparent.png" alt="GFA Logo" class="nav-logo">
+                </a>
+            </div>
+
+            <div class="nav-center">
+                <ul class="main-nav-list">
+                    <li><a href="#" class="nav-item"><i class="fas fa-newspaper"></i> NEWS</a></li>
+                    <li>
+                        <a href="#" id="nav-trigger" class="nav-item ligen-link">
+                            <i class="fas fa-trophy"></i> LIGEN 
+                            <i class="fas fa-chevron-down" id="arrow-icon" style="transition: transform 0.3s ease;"></i>
+                        </a>
+                    </li>
+                    <li><a href="#" class="nav-item"><i class="fas fa-exchange-alt"></i> TRANSFERMARKT</a></li>
+                    <li><a href="#" class="nav-item"><i class="fas fa-user-cog"></i> VERBAND</a></li>
+                </ul>
+            </div>
+
+            <div class="nav-right">
+                <div class="user-controls" style="display: flex; gap: 10px; align-items: center;">
+                    <button class="login-btn" onclick="window.location.href='pages/konto.html'"><i class="fas fa-user-circle"></i> KONTO</button>
+                    <button class="logout-btn" title="Ausloggen" id="logout-main">
+                        <i class="fas fa-sign-out-alt"></i> LOGOUT
+                    </button>
+                </div>
+                
+                <button id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="megamenu" id="megamenu-panel">
+            <div class="megamenu-wrapper">
+                <div class="menu-tabs">
+                    <button class="tab-btn active" data-tab="Deutschland">Deutschland</button>
+                    <button class="tab-btn" data-tab="England">England</button>
+                    <button class="tab-btn" data-tab="Spanien">Spanien</button>
+                    <button class="tab-btn" data-tab="Frankreich">Frankreich</button>
+                    <button class="tab-btn" data-tab="Italien">Italien</button>
+                    <div class="tab-spacer"></div>
+                    <button class="tab-btn" data-tab="International">International</button>
+                    <button class="tab-btn" data-tab="Global">Global</button>
+                </div>
+                <div class="megamenu-inner">
+                    <div class="mega-links-grid" id="dynamic-links"></div>
+                    <div class="mega-sub-menu" id="sub-menu">
+                        <h4 id="sub-menu-title">KATEGORIE</h4>
+                        <ul id="sub-menu-list"></ul>
+                    </div>
+                    <div class="mega-info-card">
+                        <div class="card-image-box" id="card-image"></div>
+                        <div class="card-overlay">
+                            <div class="card-content-wrapper">
+                                <h3 id="card-title">GFA Global</h3>
+                                <div class="card-divider"></div>
+                                <p id="card-desc">Wähle eine Kategorie aus den Reitern oben aus.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="hero" style="padding: 160px 0; background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('assets/stadium-bg.jpg') center/cover;">
+            <div class="container">
+                <span class="tag" style="background: var(--gfa-orange); padding: 5px 15px; font-weight: 800; text-transform: uppercase; font-size: 0.8rem;">Official Association</span>
+                <h1 class="responsive-h1">
+                    Professional <span class="orange-text">Football </span> Simulation 
+                </h1>
+                <p style="font-size: 1.3rem; color: var(--text-gray); max-width: 700px; line-height: 1.6;">
+                    Das exklusive Netzwerk für die Verwaltung globaler Fußball-Ligen und internationaler Wettbewerbe.
+                </p>
+            </div>
+        </section>
+
+        <section class="news-section" style="padding: 80px 0;">
+            <div class="container">
+                <div class="section-header" style="margin-bottom: 40px;">
+                    <h2 class="section-title" style="font-size: 2rem; font-weight: 900; text-transform: uppercase;">GFA <span class="orange-text">News</span></h2>
+                    <div class="title-line" style="width: 60px; height: 4px; background: var(--gfa-orange); margin-top: 10px;"></div>
+                </div>
+                <div class="news-grid" style="display: grid; gap: 30px;">
+                    <article class="news-card large">
+                        <div class="news-image" style="height: 400px; background-image: url('assets/stadium-bg.jpg'); background-size: cover; background-position: center;"></div>
+                        <div class="news-content" style="padding: 30px; background: var(--gfa-card-bg);">
+                            <span class="news-tag" style="color: var(--gfa-orange); font-weight: 800; text-transform: uppercase; font-size: 0.8rem;">Wettbewerbe</span>
+                            <h3 style="font-size: 1.8rem; margin: 15px 0;">Champions League: Neue Regularien verabschiedet</h3>
+                            <p style="color: var(--text-gray); margin-bottom: 20px;">Das GFA-Präsidium hat heute die strukturellen Anpassungen bekannt gegeben.</p>
+                            <a href="#" class="read-more" style="color: #fff; text-decoration: none; font-weight: 700;">Bericht lesen <i class="fas fa-arrow-right" style="margin-left: 10px; color: var(--gfa-orange);"></i></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="mobile-nav-overlay" class="mobile-nav">
+        <div class="mobile-nav-content">
+            <div class="mobile-main-links">
+                <a href="#" class="m-link">NEWS</a>
+                <a href="#" class="m-link">TRANSFERMARKT</a>
+                <a href="#" class="m-link">VERBAND</a>
+                <a href="#" class="m-link m-login logout-trigger" id="logout-mobile"><i class="fas fa-sign-out-alt"></i> LOGOUT</a>
+            </div>
+            <div class="m-divider">LIGEN & WETTBEWERBE</div>
+            <div id="mobile-accordion-container"></div>
+        </div>
+    </div>
+
+    <nav class="mobile-bottom-bar">
+        <a href="index.html" class="b-tab active"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="#" class="b-tab"><i class="fas fa-newspaper"></i><span>News</span></a>
+        <a href="#" id="b-tab-ligen" class="b-tab"><i class="fas fa-trophy"></i><span>Ligen</span></a>
+        <a href="#" class="b-tab"><i class="fas fa-exchange-alt"></i><span>Transfers</span></a>
+        <a href="pages/konto.html" class="b-tab"><i class="fas fa-user-circle"></i><span>Konto</span></a>
+    </nav>
+
+    <script src="js/script.js"></script>
+    <script>
+        // LOGOUT LOGIK
+        const handleLogout = () => {
+            localStorage.removeItem("gfa_logged_in");
+            localStorage.removeItem("gfa_auth");
+            window.location.replace("pages/login.html");
+        };
+
+        const logoutBtnMain = document.getElementById('logout-main');
+        const logoutBtnMobile = document.getElementById('logout-mobile');
+
+        if(logoutBtnMain) logoutBtnMain.addEventListener('click', handleLogout);
+        if(logoutBtnMobile) logoutBtnMobile.addEventListener('click', handleLogout);
+    </script>
+</body>
+</html>
