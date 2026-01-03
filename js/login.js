@@ -5,14 +5,46 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const container = document.getElementById("auth-container");
+    /* ===============================
+       HARD RESET – LOGIN PAGE
+       =============================== */
+    localStorage.removeItem("gfa_logged_in");
 
-    /* -------------------------------
-       SWITCH HANDLING (Desktop & Mobile)
-       ------------------------------- */
+    const container = document.getElementById("auth-container");
+    const loginForm = document.getElementById("login-form");
+    const registerForm = document.getElementById("register-form");
+    const loadingScreen = document.getElementById("loading-screen");
+    const progressFill = document.getElementById("progress-fill");
+
+    /* ===============================
+       SAFETY RESET (WICHTIG)
+       =============================== */
+    if (loadingScreen) {
+        loadingScreen.classList.remove("active");
+        loadingScreen.setAttribute("aria-hidden", "true");
+    }
+
+    // Falls ein Redirect den Body blockiert hat
+    document.body.style.overflow = "";
+
+    /* ===============================
+       DESKTOP FOKUS FIX  ✅ HIER
+       =============================== */
+    setTimeout(() => {
+        const usernameInput = document.querySelector(
+            '.login-page input[name="username"]'
+        );
+        if (usernameInput) {
+            usernameInput.focus();
+        }
+    }, 150);
+
+    /* ===============================
+       SWITCH HANDLING (DESKTOP + MOBILE)
+       =============================== */
     document.addEventListener("click", (e) => {
         const switchBtn = e.target.closest("[data-switch]");
-        if (!switchBtn) return;
+        if (!switchBtn || !container) return;
 
         const target = switchBtn.getAttribute("data-switch");
 
@@ -25,38 +57,59 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    /* -------------------------------
-       LOGIN SUBMIT → LOADING SCREEN
-       ------------------------------- */
-    const loginForm = document.getElementById("login-form");
-    const loadingScreen = document.getElementById("loading-screen");
-    const progressFill = document.getElementById("progress-fill");
-
+    /* ===============================
+       LOGIN SUBMIT
+       =============================== */
     if (loginForm) {
+        const loginButton = loginForm.querySelector(".primary-btn");
+        const errorBox = loginForm.querySelector(".login-error");
+
         loginForm.addEventListener("submit", (e) => {
             e.preventDefault();
 
-            // --- NEU: AUTH STATUS SPEICHERN ---
-            // Dies verhindert, dass dich die index.html sofort wieder rauswirft
+            const username = loginForm.querySelector('input[name="username"]').value.trim();
+            const password = loginForm.querySelector('input[name="password"]').value.trim();
+
+            // ❌ Falsche Login-Daten
+            if (username !== "admin" || password !== "1234") {
+                if (errorBox) errorBox.hidden = false;
+
+                if (loginButton) {
+                    loginButton.disabled = false;
+                    loginButton.textContent =
+                        loginButton.dataset.originalText || "Anmelden";
+                }
+                return;
+            }
+
+            // ✅ Fehler ausblenden
+            if (errorBox) errorBox.hidden = true;
+
+            // ✅ Login-State setzen
             localStorage.setItem("gfa_logged_in", "true");
 
-            // Lade-Bildschirm aktivieren
-            loadingScreen.classList.add("active");
-            loadingScreen.setAttribute("aria-hidden", "false");
+            // ✅ Button sperren
+            if (loginButton) {
+                loginButton.dataset.originalText = loginButton.textContent;
+                loginButton.textContent = "Bitte warten …";
+                loginButton.disabled = true;
+            }
+
+            // ✅ Lade-Screen
+            if (loadingScreen) {
+                loadingScreen.classList.add("active");
+                loadingScreen.setAttribute("aria-hidden", "false");
+            }
 
             runLoadingBar(() => {
-                // Redirect zur Startseite (index.html)
-                // ../ da die login.html im /pages/ Ordner liegt
                 window.location.href = "../index.html";
             });
         });
     }
 
-    /* -------------------------------
-       REGISTER SUBMIT → SUCCESS MESSAGE
-       ------------------------------- */
-    const registerForm = document.getElementById("register-form");
-
+    /* ===============================
+       REGISTER → SUCCESS MESSAGE
+       =============================== */
     if (registerForm) {
         registerForm.addEventListener("submit", (e) => {
             e.preventDefault();
@@ -64,31 +117,26 @@ document.addEventListener("DOMContentLoaded", () => {
             const successBox = registerForm.querySelector(".success-message");
             if (!successBox) return;
 
-            // Alle Formular-Elemente ausblenden, außer der Erfolgsmeldung
             Array.from(registerForm.children).forEach((el) => {
                 if (!el.classList.contains("success-message")) {
                     el.style.display = "none";
                 }
             });
 
-            // Erfolgsmeldung anzeigen
             successBox.hidden = false;
             successBox.style.display = "block";
         });
     }
 
-    /* -------------------------------
-       BACK TO LOGIN (AFTER REGISTER)
-       ------------------------------- */
+    /* ===============================
+       BACK TO LOGIN
+       =============================== */
     document.addEventListener("click", (e) => {
         const backBtn = e.target.closest(".back-to-login-btn");
-        if (!backBtn) return;
+        if (!backBtn || !container) return;
 
-        // Reset Register Formular
         if (registerForm) {
             registerForm.reset();
-
-            // Alle versteckten Elemente wieder anzeigen
             Array.from(registerForm.children).forEach((el) => {
                 el.style.display = "";
             });
@@ -100,15 +148,28 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        // Zurück zum Login-Panel sliden
+        if (loginForm) {
+            loginForm.reset();
+        }
+
         container.classList.remove("right-panel-active");
+
+        // Fokus nach Rückkehr zum Login
+        setTimeout(() => {
+            const usernameInput = document.querySelector(
+                '.login-page input[name="username"]'
+            );
+            if (usernameInput) usernameInput.focus();
+        }, 150);
     });
 
-    /* -------------------------------
-       LOADING BAR FUNCTION
-       ------------------------------- */
+    /* ===============================
+       LOADING BAR
+       =============================== */
     function runLoadingBar(callback) {
         let progress = 0;
+        if (!progressFill) return;
+
         progressFill.style.width = "0%";
 
         const interval = setInterval(() => {
@@ -121,5 +182,4 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }, 25);
     }
-
 });

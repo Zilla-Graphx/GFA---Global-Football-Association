@@ -16,15 +16,15 @@
 /* ===============================
    RESET & BASE
    =============================== */
-* {
+.login-page * {
     box-sizing: border-box;
 }
 
-body {
+.login-page {
     margin: 0;
     font-family: "Segoe UI", sans-serif;
     background: #000;
-    height: 100vh;
+    min-height: 100vh;
     overflow: hidden;
     display: flex;
     justify-content: center;
@@ -34,7 +34,7 @@ body {
 /* ===============================
    BACKGROUND
    =============================== */
-.login-bg {
+.login-page .login-bg {
     position: fixed;
     inset: 0;
     background: url("/assets/stadium-bg.jpg") center / cover no-repeat;
@@ -45,7 +45,7 @@ body {
 /* ===============================
    WRAPPER
    =============================== */
-.page-wrapper {
+.login-page .page-wrapper {
     position: relative;
     z-index: 5;
     width: 100%;
@@ -61,12 +61,12 @@ body {
     margin-bottom: 35px;
 }
 
-.top-logo {
+.login-page .top-logo {
     height: 120px;
     margin-bottom: 20px;
 }
 
-.main-welcome {
+.login-page .main-welcome {
     color: var(--white);
     font-size: 2.8rem;
     font-weight: 900;
@@ -75,7 +75,7 @@ body {
     text-transform: uppercase;
 }
 
-.main-subtitle {
+.login-page .main-subtitle {
     color: var(--gfa-orange);
     letter-spacing: 3px;
     margin-top: 6px;
@@ -83,7 +83,7 @@ body {
     opacity: 0.9;
 }
 
-.sub-since {
+.login-page .sub-since {
     display: block;
     font-size: 0.85rem;
     color: #fff;
@@ -93,7 +93,7 @@ body {
 /* ===============================
    AUTH CONTAINER (GLASS)
    =============================== */
-.container {
+.login-page .container {
     position: relative;
     width: 100%;
     max-width: 900px;
@@ -114,7 +114,7 @@ body {
         inset 0 0 70px rgba(0,0,0,0.6);
 }
 
-.container::before {
+.login-page .container::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -130,7 +130,7 @@ body {
 /* ===============================
    FORMS – DESKTOP BASE
    =============================== */
-.form-container {
+.login-page .form-container {
     position: absolute;
     top: 0;
     width: 50%;
@@ -141,12 +141,12 @@ body {
     transition: transform 0.6s ease, opacity 0.6s ease;
 }
 
-.sign-in-container {
+.login-page .sign-in-container {
     left: 0;
     z-index: 2;
 }
 
-.sign-up-container {
+.login-page .sign-up-container {
     left: 0;
     opacity: 0;
     z-index: 1;
@@ -155,12 +155,12 @@ body {
 /* ===============================
    DESKTOP SWITCH STATE
    =============================== */
-.container.right-panel-active .sign-in-container {
+.login-page .container.right-panel-active .sign-in-container {
     transform: translateX(100%);
     opacity: 0;
 }
 
-.container.right-panel-active .sign-up-container {
+.login-page .container.right-panel-active .sign-up-container {
     transform: translateX(100%);
     opacity: 1;
     z-index: 5;
@@ -169,36 +169,36 @@ body {
 /* ===============================
    FORM ELEMENTS
    =============================== */
-form {
+.login-page form {
     width: 100%;
     padding: 0 50px;
     text-align: center;
 }
 
-.sign-in-container form {
+.login-page .sign-in-container form {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-.orange-heading {
+.login-page .orange-heading {
     color: var(--gfa-orange);
     font-weight: 800;
     margin-bottom: 10px;
 }
 
-.container.right-panel-active .orange-heading {
+.login-page .container.right-panel-active .orange-heading {
     color: var(--gfa-orange);
 }
 
-.form-container span {
+.login-page .form-container span {
     display: block;
     color: #ccc;
     margin-bottom: 20px;
 }
 
 
-input:not([type="checkbox"]) {
+.login-page input:not([type="checkbox"]) {
     width: 100%;
     padding: 15px;
     margin: 10px 0;
@@ -211,7 +211,7 @@ input:not([type="checkbox"]) {
 /* ===============================
    REMEMBER ME & LINKS
    =============================== */
-.remember-me {
+.login-page .remember-me {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -220,11 +220,11 @@ input:not([type="checkbox"]) {
     font-size: 0.9rem;
 }
 
-.remember-me input {
+.login-page .remember-me input {
     accent-color: var(--gfa-orange);
 }
 
-.forgot-link {
+.login-page .forgot-link {
     color: #aaa;
     font-size: 0.85rem;
     text-decoration: none;
@@ -232,7 +232,7 @@ input:not([type="checkbox"]) {
     transition: color 0.2s ease;
 }
 
-.forgot-link:hover {
+.login-page .forgot-link:hover {
     color: var(--gfa-orange);
     text-decoration: underline;
 }
@@ -240,34 +240,75 @@ input:not([type="checkbox"]) {
 /* ===============================
    BUTTONS
    =============================== */
-.primary-btn {
+
+   /* Einheitliche Button-Größe – Login & Registrierung */
+
+.login-page .primary-btn {
+    
     margin-top: 18px;
-    padding: 15px 50px;
+    height: 52px;              /* FIXE HÖHE → gleiche Größe */
+    padding: 0 50px;           /* nur horizontal */
+    line-height: 52px;         /* Text vertikal zentriert */
+
     border-radius: 50px;
     border: none;
     background: linear-gradient(135deg, var(--gfa-orange), #ff7a18);
     color: var(--white);
     font-weight: 800;
     cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
-.primary-btn:hover {
+.login-page form .primary-btn {
+    width: 200px;
+}
+
+.login-page .primary-btn {
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+
+
+
+
+
+.login-page .primary-btn:hover {
     transform: translateY(-2px) scale(1.03);
     box-shadow: 0 10px 28px rgba(209,90,8,0.9);
 }
 
-.ghost-btn {
+/* Einheitliche Ghost-Buttons (Overlay: Zum Login / Konto erstellen) */
+
+.login-page .ghost-btn {
+    width: 200px;          /* gleiche Breite wie primary-btn */
+    height: 52px;          /* gleiche Höhe */
+    padding: 0;            /* Padding raus, Höhe steuert Größe */
+    line-height: 52px;     /* Text vertikal zentriert */
+
+    margin-left: auto;
+    margin-right: auto;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     background: transparent;
     border: 2px solid var(--white);
     color: var(--white);
-    padding: 12px 40px;
     border-radius: 50px;
+    font-weight: 800;
     cursor: pointer;
     transition: all 0.3s ease;
 }
 
-.ghost-btn:hover {
+
+.login-page .ghost-btn:hover {
     background: var(--white);
     color: #111;
 }
@@ -275,7 +316,16 @@ input:not([type="checkbox"]) {
 /* ===============================
    OVERLAY – DESKTOP ONLY
    =============================== */
-.overlay-container {
+
+    /* Mehr Abstand zwischen Overlay-Text und Button */
+
+.login-page .overlay-panel p {
+    margin-top: 30px;
+    margin-bottom: 50px;
+}
+
+
+.login-page .overlay-container {
     position: absolute;
     top: 0;
     left: 50%;
@@ -286,11 +336,11 @@ input:not([type="checkbox"]) {
     transition: transform 0.6s ease;
 }
 
-.container.right-panel-active .overlay-container {
+.login-page .container.right-panel-active .overlay-container {
     transform: translateX(-100%);
 }
 
-.overlay {
+.login-page .overlay {
     position: relative;
     left: -100%;
     width: 200%;
@@ -299,11 +349,11 @@ input:not([type="checkbox"]) {
     transition: transform 0.6s ease;
 }
 
-.container.right-panel-active .overlay {
+.login-page .container.right-panel-active .overlay {
     transform: translateX(50%);
 }
 
-.overlay-panel {
+.login-page .overlay-panel {
     position: absolute;
     width: 50%;
     height: 100%;
@@ -316,26 +366,26 @@ input:not([type="checkbox"]) {
     padding: 0 40px;
 }
 
-.overlay-left {
+.login-page .overlay-left {
     transform: translateX(-20%);
 }
 
-.container.right-panel-active .overlay-left {
+.login-page .container.right-panel-active .overlay-left {
     transform: translateX(0);
 }
 
-.overlay-right {
+.login-page .overlay-right {
     right: 0;
 }
 
-.container.right-panel-active .overlay-right {
+.login-page .container.right-panel-active .overlay-right {
     transform: translateX(20%);
 }
 
 /* ===============================
    SUCCESS MESSAGE
    =============================== */
-.success-message {
+.login-page .success-message {
     margin-top: 20px;
     padding: 20px;
     border-radius: 10px;
@@ -347,7 +397,7 @@ input:not([type="checkbox"]) {
 /* ===============================
    LOADING SCREEN
    =============================== */
-.loading-screen {
+.login-page .loading-screen {
     position: fixed;
     inset: 0;
     background: rgba(0,0,0,0.92);
@@ -360,22 +410,22 @@ input:not([type="checkbox"]) {
     transition: opacity 0.4s ease;
 }
 
-.loading-screen.active {
+.login-page .loading-screen.active {
     opacity: 1;
     visibility: visible;
 }
 
-.loading-box {
+.login-page .loading-box {
     width: 320px;
     text-align: center;
 }
 
-.loading-title {
+.login-page .loading-title {
     color: var(--white);
     margin-bottom: 15px;
 }
 
-.progress-bar {
+.login-page .progress-bar {
     width: 100%;
     height: 14px;
     background: rgba(255,255,255,0.15);
@@ -383,7 +433,7 @@ input:not([type="checkbox"]) {
     overflow: hidden;
 }
 
-.progress-fill {
+.login-page .progress-fill {
     width: 0%;
     height: 100%;
     background: linear-gradient(90deg, var(--gfa-orange), #ff7b00, #ffd194);
@@ -391,38 +441,48 @@ input:not([type="checkbox"]) {
 }
 
 /* ===============================
-   MOBILE
+   MOBILE LAYOUT – LOGIN PAGE
+   (Overlay ausblenden, Switch aktivieren)
    =============================== */
-.mobile-switch-btn {
+
+/* Mobile Switch Button – Standard (Desktop) */
+.login-page .mobile-switch-btn {
     display: none;
 }
 
+/* Mobile Breakpoint */
 @media (max-width: 900px) {
 
-    .overlay-container {
+    /* Desktop Overlay ausblenden */
+    .login-page .overlay-container {
         display: none;
     }
 
-    .form-container {
+    /* Formular-Container auf Mobile normalisieren */
+    .login-page .form-container {
         position: relative;
         width: 100%;
         transform: none !important;
         opacity: 1 !important;
     }
 
-    .sign-up-container {
+    /* Standard: Registrierung versteckt */
+    .login-page .sign-up-container {
         display: none;
     }
 
-    .container.right-panel-active .sign-in-container {
+    /* Bei aktivem Switch: Login ausblenden */
+    .login-page .container.right-panel-active .sign-in-container {
         display: none;
     }
 
-    .container.right-panel-active .sign-up-container {
+    /* Bei aktivem Switch: Registrierung anzeigen */
+    .login-page .container.right-panel-active .sign-up-container {
         display: flex;
     }
 
-    .mobile-switch-btn {
+    /* Mobile Switch Button anzeigen */
+    .login-page .mobile-switch-btn {
         display: block;
         margin-top: 20px;
         background: none;
@@ -431,16 +491,86 @@ input:not([type="checkbox"]) {
         text-decoration: underline;
         cursor: pointer;
     }
-
-
 }
 
-/* Fix: Pflichtfeld Hinweis */
-.form-hint {
+/* ===============================
+   FORM HINT – PFLICHTFELDER
+   =============================== */
+.login-page .form-hint {
     font-size: 0.75rem;
     color: #aaa;
     margin-top: 12px;
 }
+
+/* ===============================
+   LOGIN – FEHLERMELDUNG
+   =============================== */
+.login-page .login-error {
+    margin: 14px 0 6px;
+    padding: 12px 16px;
+    border-radius: 8px;
+
+    background: rgba(201, 74, 74, 0.15);
+    border: 1px solid #c94a4a;
+
+    color: #ffdede;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* ==========================================================
+   LOGIN PAGE – GLOBAL RESET & CLICK SAFETY (1.1)
+   Verhindert blockierende Overlays nach Logout
+   ========================================================== */
+
+/* Fremde UI-Elemente aus anderen Seiten deaktivieren */
+.login-page #mobile-nav-overlay,
+.login-page .mobile-nav,
+.login-page .mobile-bottom-bar,
+.login-page .megamenu,
+.login-page .main-header {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+/* Loading-Screen korrekt über Formular, aber nur wenn aktiv */
+.login-page .loading-screen {
+    pointer-events: none;
+}
+
+.login-page .loading-screen.active {
+    pointer-events: all;
+}
+
+/* Sicherheitsnetz: Formular muss immer klickbar sein */
+.login-page input,
+.login-page button,
+.login-page label,
+.login-page a {
+    pointer-events: auto;
+}
+
+/* Kein Fokus-Block durch Body */
+.login-page {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* ===============================
+   SAFETY FIX – INPUT CLICK & FOCUS
+   =============================== */
+
+.login-bg {
+    pointer-events: none;
+}
+
+.loading-screen[aria-hidden="true"] {
+    pointer-events: none;
+}
+
+
+
 
 
 

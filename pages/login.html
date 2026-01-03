@@ -10,7 +10,9 @@
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 </head>
-<body>
+
+
+<body class="login-page">
 
     <!-- Background -->
     <div class="login-bg"></div>
@@ -33,12 +35,30 @@
 
             <!-- LOGIN -->
             <section class="form-container sign-in-container">
-                <form id="login-form" novalidate>
+                <form id="login-form" novalidate autocomplete="off">
                     <h1 class="orange-heading">Login</h1>
-                    <span>Melden Sie sich an</span>
+                        <span>Melden Sie sich an</span>
 
-                    <input type="text" name="username" placeholder="* Benutzername" required />
-                    <input type="password" name="password" placeholder=" * Passwort" required />
+                   <div class="login-error" hidden>
+                        Benutzername oder Passwort ist falsch
+                    </div>
+
+
+                    <input
+                        type="text"
+                        placeholder="* Benutzername"
+                        required
+                        autocomplete="off"
+                        autofocus
+                        name="username"
+                    />
+
+                    <input 
+                        type="password" 
+                        name="password" 
+                        placeholder="* Passwort" 
+                        required autocomplete="new-password" />
+
 
                     <p class="form-hint">Mit * Markierte Felder sind Pflichtfelder</p>
 
@@ -141,6 +161,8 @@
 
     <!-- Script -->
     <script src="../js/login.js"></script>
+
+    
 
 </body>
 </html>
