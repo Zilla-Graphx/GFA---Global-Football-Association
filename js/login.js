@@ -1,23 +1,19 @@
 /* ==========================================================
-   GFA LOGIN – STATE CONTROLLER
-   Controls switches, loading bar, success state
+   GFA LOGIN – STATE CONTROLLER (Fixed for PHP Session)
+   Controls switches & Register UI only.
+   Login is handled by PHP!
    ========================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    /* ===============================
-       HARD RESET – LOGIN PAGE
-       =============================== */
-    localStorage.removeItem("gfa_logged_in");
-
     const container = document.getElementById("auth-container");
-    const loginForm = document.getElementById("login-form");
     const registerForm = document.getElementById("register-form");
+    
+    // Loading Screen Elemente
     const loadingScreen = document.getElementById("loading-screen");
-    const progressFill = document.getElementById("progress-fill");
-
+    
     /* ===============================
-       SAFETY RESET (WICHTIG)
+       SAFETY RESET
        =============================== */
     if (loadingScreen) {
         loadingScreen.classList.remove("active");
@@ -28,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.style.overflow = "";
 
     /* ===============================
-       DESKTOP FOKUS FIX  ✅ HIER
+       DESKTOP FOKUS FIX
        =============================== */
     setTimeout(() => {
         const usernameInput = document.querySelector(
@@ -40,7 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 150);
 
     /* ===============================
-       SWITCH HANDLING (DESKTOP + MOBILE)
+       SWITCH HANDLING (Anmeldung <-> Registrierung)
        =============================== */
     document.addEventListener("click", (e) => {
         const switchBtn = e.target.closest("[data-switch]");
@@ -58,87 +54,41 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     /* ===============================
-       LOGIN SUBMIT
-       =============================== */
-    if (loginForm) {
-        const loginButton = loginForm.querySelector(".primary-btn");
-        const errorBox = loginForm.querySelector(".login-error");
-
-        loginForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-
-            const username = loginForm.querySelector('input[name="username"]').value.trim();
-            const password = loginForm.querySelector('input[name="password"]').value.trim();
-
-            // ❌ Falsche Login-Daten
-            if (username !== "admin" || password !== "1234") {
-                if (errorBox) errorBox.hidden = false;
-
-                if (loginButton) {
-                    loginButton.disabled = false;
-                    loginButton.textContent =
-                        loginButton.dataset.originalText || "Anmelden";
-                }
-                return;
-            }
-
-            // ✅ Fehler ausblenden
-            if (errorBox) errorBox.hidden = true;
-
-            // ✅ Login-State setzen
-            localStorage.setItem("gfa_logged_in", "true");
-
-            // ✅ Button sperren
-            if (loginButton) {
-                loginButton.dataset.originalText = loginButton.textContent;
-                loginButton.textContent = "Bitte warten …";
-                loginButton.disabled = true;
-            }
-
-            // ✅ Lade-Screen
-            if (loadingScreen) {
-                loadingScreen.classList.add("active");
-                loadingScreen.setAttribute("aria-hidden", "false");
-            }
-
-            runLoadingBar(() => {
-                window.location.href = "../index.html";
-            });
-        });
-    }
-
-    /* ===============================
-       REGISTER → SUCCESS MESSAGE
+       REGISTER → SUCCESS MESSAGE (Nur Visuell für Demo)
        =============================== */
     if (registerForm) {
         registerForm.addEventListener("submit", (e) => {
+            // Hier verhindern wir das Absenden, da Register noch nicht fertig ist
             e.preventDefault();
 
             const successBox = registerForm.querySelector(".success-message");
             if (!successBox) return;
 
+            // Formularfelder ausblenden
             Array.from(registerForm.children).forEach((el) => {
                 if (!el.classList.contains("success-message")) {
                     el.style.display = "none";
                 }
             });
 
+            // Erfolgsmeldung anzeigen
             successBox.hidden = false;
             successBox.style.display = "block";
         });
     }
 
     /* ===============================
-       BACK TO LOGIN
+       BACK TO LOGIN (Nach Registrierung)
        =============================== */
     document.addEventListener("click", (e) => {
         const backBtn = e.target.closest(".back-to-login-btn");
         if (!backBtn || !container) return;
 
+        // Reset Register Form
         if (registerForm) {
             registerForm.reset();
             Array.from(registerForm.children).forEach((el) => {
-                el.style.display = "";
+                el.style.display = ""; // Alle Felder wieder anzeigen
             });
 
             const successBox = registerForm.querySelector(".success-message");
@@ -148,13 +98,10 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        if (loginForm) {
-            loginForm.reset();
-        }
-
+        // Zurück schieben
         container.classList.remove("right-panel-active");
 
-        // Fokus nach Rückkehr zum Login
+        // Fokus setzen
         setTimeout(() => {
             const usernameInput = document.querySelector(
                 '.login-page input[name="username"]'
@@ -163,23 +110,4 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 150);
     });
 
-    /* ===============================
-       LOADING BAR
-       =============================== */
-    function runLoadingBar(callback) {
-        let progress = 0;
-        if (!progressFill) return;
-
-        progressFill.style.width = "0%";
-
-        const interval = setInterval(() => {
-            progress += 1;
-            progressFill.style.width = progress + "%";
-
-            if (progress >= 100) {
-                clearInterval(interval);
-                setTimeout(callback, 300);
-            }
-        }, 25);
-    }
 });

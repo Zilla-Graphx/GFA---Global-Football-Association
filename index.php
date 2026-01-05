@@ -1,3 +1,26 @@
+<?php
+/**
+ * GFA - Global Football Association
+ * Hauptseite (index.php)
+ */
+
+// 1. Fehleranzeige aktivieren (hilft bei Problemen)
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
+// 2. Datenbankverbindung einbinden
+require_once 'includes/db_connect.php';
+
+// 3. Session starten für Login-Prüfung
+session_start();
+
+// 4. Serverseitige Login-Prüfung
+// KORREKTUR: Wir leiten jetzt zur login.php (nicht mehr .html!)
+if (!isset($_SESSION['gfa_user_id'])) {
+    header("Location: pages/login.php");
+    exit();
+}
+?>
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -6,25 +29,58 @@
     <title>GFA - Global Football Association</title>
 
     <link rel="stylesheet" href="css/main.css">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
-    <script>
-        // Prüfen, ob der User eingeloggt ist (gfa_logged_in wurde in login.js gesetzt)
-        if (localStorage.getItem("gfa_logged_in") !== "true") {
-            // Wenn nicht eingeloggt, sofort zum Login umleiten
-            window.location.replace("pages/login.html");
+    <style>
+        /* Integration deiner spezifischen Design-Vorgaben */
+        :root {
+            --gfa-orange: #ff9800;
+            --text-gray: #b0b0b0;
         }
-    </script>
 
-    
+        body {
+            /* Helligkeit auf 0.1 wie gewünscht */ 
+            background-color: #000;
+            color: #fff;
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .orange-text {
+            color: var(--gfa-orange);
+        }
+
+        /* Buttons ohne Glow, aber mit weiß-auf-orange Pop-Effekt */
+        .login-btn, .logout-btn, .read-more-btn {
+            background-color: var(--gfa-orange);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+            box-shadow: none; /* Kein Glow-Effekt */
+        }
+
+        .login-btn:hover, .logout-btn:hover {
+            transform: scale(1.05); /* Der gewünschte Pop-Effekt */
+            background-color: #ffa726;
+            color: #ffffff;
+        }
+
+        /* Überschriften in Orange wie gewünscht */
+        .section-title, .responsive-h1 .orange-text {
+            color: var(--gfa-orange) !important;
+        }
+    </style>
 </head>
 <body>
 
     <header class="main-header">
         <div class="navbar-top">
             <div class="nav-left">
-                <a href="index.html">
+                <a href="index.php">
                     <img src="assets/images/logos/GFA-Logo-transparent.png" alt="GFA Logo" class="nav-logo">
                 </a>
             </div>
@@ -36,10 +92,9 @@
                         <a href="#" id="nav-trigger" class="nav-item ligen-link">
                             <i class="fas fa-trophy"></i>
                             <span class="ligen-label">
-                            LIGEN <i class="fas fa-chevron-down" id="arrow-icon"></i>
+                                LIGEN <i class="fas fa-chevron-down" id="arrow-icon"></i>
                             </span>
                         </a>
-
                     </li>
                     <li><a href="#" class="nav-item"><i class="fas fa-exchange-alt"></i> TRANSFERMARKT</a></li>
                     <li><a href="#" class="nav-item"><i class="fas fa-user-cog"></i> VERBAND</a></li>
@@ -48,8 +103,8 @@
 
             <div class="nav-right">
                 <div class="user-controls" style="display: flex; gap: 10px; align-items: center;">
-                    <button class="login-btn" onclick="window.location.href='pages/konto.html'"><i class="fas fa-user-circle"></i> KONTO</button>
-                    <button class="logout-btn" title="Ausloggen" id="logout-main">
+                    <button class="login-btn" onclick="window.location.href='pages/konto.php'"><i class="fas fa-user-circle"></i> KONTO</button>
+                    <button class="logout-btn" title="Ausloggen" onclick="window.location.href='includes/logout.php'">
                         <i class="fas fa-sign-out-alt"></i> LOGOUT
                     </button>
                 </div>
@@ -94,8 +149,8 @@
     </header>
 
     <main id="main-content">
-<section class="hero">
-    <div class="content">
+        <section class="hero">
+            <div class="content">
                 <span class="hero-tag">Official Association</span>
                 <h1 class="responsive-h1">
                     Professional <span class="orange-text">Football </span> Simulation 
@@ -110,7 +165,7 @@
             <div class="content">
                 <div class="section-header">
                     <h2 class="section-title">GFA <span class="orange-text">News</span></h2>
-                <div class="title-line"></div>    
+                    <div class="title-line"></div>    
                 </div>
                 <div class="news-grid" style="display: grid; gap: 30px;">
                     <article class="news-card large">
@@ -127,41 +182,14 @@
         </section>
     </main>
 
-    <div id="mobile-nav-overlay" class="mobile-nav">
-        <div class="mobile-nav-content">
-            <div class="mobile-main-links">
-                <a href="#" class="m-link">NEWS</a>
-                <a href="#" class="m-link">TRANSFERMARKT</a>
-                <a href="#" class="m-link">VERBAND</a>
-                <a href="#" class="m-link m-login logout-trigger" id="logout-mobile"><i class="fas fa-sign-out-alt"></i> LOGOUT</a>
-            </div>
-            <div class="m-divider">LIGEN & WETTBEWERBE</div>
-            <div id="mobile-accordion-container"></div>
-        </div>
-    </div>
-
     <nav class="mobile-bottom-bar">
-        <a href="index.html" class="b-tab active"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="index.php" class="b-tab active"><i class="fas fa-home"></i><span>Home</span></a>
         <a href="#" class="b-tab"><i class="fas fa-newspaper"></i><span>News</span></a>
         <a href="#" id="b-tab-ligen" class="b-tab"><i class="fas fa-trophy"></i><span>Ligen</span></a>
         <a href="#" class="b-tab"><i class="fas fa-exchange-alt"></i><span>Transfers</span></a>
-        <a href="pages/konto.html" class="b-tab"><i class="fas fa-user-circle"></i><span>Konto</span></a>
+        <a href="pages/konto.php" class="b-tab"><i class="fas fa-user-circle"></i><span>Konto</span></a>
     </nav>
 
     <script src="js/script.js"></script>
-    <script>
-        // LOGOUT LOGIK
-        const handleLogout = () => {
-            localStorage.removeItem("gfa_logged_in");
-            localStorage.removeItem("gfa_auth");
-            window.location.replace("pages/login.html");
-        };
-
-        const logoutBtnMain = document.getElementById('logout-main');
-        const logoutBtnMobile = document.getElementById('logout-mobile');
-
-        if(logoutBtnMain) logoutBtnMain.addEventListener('click', handleLogout);
-        if(logoutBtnMobile) logoutBtnMobile.addEventListener('click', handleLogout);
-    </script>
 </body>
 </html>
