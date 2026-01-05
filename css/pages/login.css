@@ -37,7 +37,7 @@
 .login-page .login-bg {
     position: fixed;
     inset: 0;
-    background: url("/assets/stadium-bg.jpg") center / cover no-repeat;
+    background: url("/assets/images/backgrounds/stadium-bg.jpg") center / cover no-repeat;
     filter: grayscale(100%) blur(8px) brightness(0.15);
     z-index: 1;
 }
